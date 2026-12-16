@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data Quota Calculator — How Long Does 1 GB Last?</title>
+<meta name="description" content="See how many hours of music, video calls, HD or 4K streaming your data quota buys, and how much data each activity uses per hour.">
+<link rel="canonical" href="https://gigabyte.loc.cc/data-quota-calculator/">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="Data Quota Calculator">
+<meta property="og:description" content="How many hours of streaming does your data plan really buy?">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gigabyte.loc.cc/data-quota-calculator/">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="logo" href="/"><span class="mark">GB</span><span>gigabyte<small>tools for creators</small></span></a>
+    <nav class="main" aria-label="Tools">
+      <a href="/gb-to-mb-converter/">Converter</a>
+      <a href="/upload-download-time-calculator/">Transfer time</a>
+      <a href="/video-storage-calculator/">Video storage</a>
+      <a href="/data-quota-calculator/" aria-current="page">Data quota</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="page-head">
+    <p class="crumbs"><a href="/">Home</a> / Data quota</p>
+    <h1>Data quota calculator</h1>
+    <p>Enter your data allowance and pick an activity to see how many hours it really buys — then compare every activity side by side.</p>
+  </div>
+
+  <div class="calc">
+    <div class="grid">
+      <div class="field">
+        <label for="d-data">Data allowance</label>
+        <input id="d-data" type="number" inputmode="decimal" min="0" step="any" value="10">
+      </div>
+      <div class="field">
+        <label for="d-unit">Unit</label>
+        <select id="d-unit">
+          <option value="GB" selected>gigabytes (GB)</option>
+          <option value="MB">megabytes (MB)</option>
+          <option value="TB">terabytes (TB)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="d-activity">Activity</label>
+        <select id="d-activity">
+          <option value="0">Music streaming (128 kbps)</option>
+          <option value="1">Video calls (HD)</option>
+          <option value="2">SD video (480p)</option>
+          <option value="3">HD video (720p)</option>
+          <option value="4" selected>Full HD video (1080p)</option>
+          <option value="5">4K video</option>
+        </select>
+      </div>
+    </div>
+    <div class="result-box" aria-live="polite">
+      <div class="big" id="d-big"><span>—</span></div>
+      <div class="result-grid">
+        <div class="cell"><div class="k">Data used per hour</div><div class="v" id="d-perhour">—</div></div>
+      </div>
+    </div>
+    <h3 style="margin:28px 0 4px">Your allowance across activities</h3>
+    <table>
+      <thead><tr><th>Activity</th><th class="num">Per hour</th><th class="num">Hours from your data</th></tr></thead>
+      <tbody id="d-table"></tbody>
+    </table>
+  </div>
+
+  <section class="prose">
+    <h2>How it works</h2>
+    <p class="formula">hours = data in megabits ÷ (bitrate Mbps × 3,600)</p>
+    <p>Full HD streaming at about 5 Mbps uses roughly <strong>2.25 GB per hour</strong>, so a 10 GB plan buys about four and a half hours of it — but the same 10 GB is over 170 hours of music at 128 kbps. Resolution is the single biggest lever on a data plan: dropping from 4K to 1080p stretches the same quota about three times further.</p>
+  </section>
+
+  <section>
+    <h2>Common questions</h2>
+    <details>
+      <summary>How long does 1 GB last for streaming?</summary>
+      <p>About 17 hours of music, roughly 25 minutes of Full HD video, or around 9 minutes of 4K video at typical bitrates.</p>
+    </details>
+    <details>
+      <summary>How much data does a 2-hour movie use?</summary>
+      <p>About 4.5 GB in Full HD, or roughly 13.5 GB in 4K. Downloading on Wi-Fi first avoids the quota entirely.</p>
+    </details>
+    <details>
+      <summary>Why do apps use more data than this estimate?</summary>
+      <p>Autoplay, ads, background sync and quality that adapts upward on fast connections all add usage beyond the stream itself. Treat these numbers as the streaming floor.</p>
+    </details>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="cols">
+      <div><strong>gigabyte.loc.cc</strong><br>Free data &amp; storage tools for creators.</div>
+      <nav aria-label="Footer">
+        <a href="/gb-to-mb-converter/">Converter</a>
+        <a href="/upload-download-time-calculator/">Transfer time</a>
+        <a href="/video-storage-calculator/">Video storage</a>
+        <a href="/data-quota-calculator/">Data quota</a>
+      </nav>
+    </div>
+    <p class="disclaimer">Estimates only — actual usage varies by app and quality settings. All calculations run locally in your browser.</p>
+  </div>
+</footer>
+<script src="/assets/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gigabyte Tools — GB Converter, Upload Time & Video Storage Calculators</title>
+<meta name="description" content="Free calculators for creators: convert GB to MB, estimate upload and download time, video file size and storage, and how long your data quota lasts. No sign-up, runs in your browser.">
+<link rel="canonical" href="https://gigabyte.loc.cc/">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="Gigabyte Tools — know your gigabytes">
+<meta property="og:description" content="Free GB converter, upload time, video storage and data quota calculators for creators.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gigabyte.loc.cc/">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebSite","name":"Gigabyte Tools","url":"https://gigabyte.loc.cc/","description":"Free data and storage calculators for creators."}
+</script>
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="logo" href="/"><span class="mark">GB</span><span>gigabyte<small>tools for creators</small></span></a>
+    <nav class="main" aria-label="Tools">
+      <a href="/gb-to-mb-converter/">Converter</a>
+      <a href="/upload-download-time-calculator/">Transfer time</a>
+      <a href="/video-storage-calculator/">Video storage</a>
+      <a href="/data-quota-calculator/">Data quota</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero wrap">
+  <h1>Know your <span class="unit">gigabytes</span>. Instantly.</h1>
+  <p>Free calculators for file size, upload time, video storage and data quota — built for creators, no sign-up.</p>
+  <div class="quick">
+    <div class="row">
+      <div class="field" style="flex:1 1 120px">
+        <label for="q-value">Amount</label>
+        <input id="q-value" type="number" inputmode="decimal" min="0" step="any" value="1">
+      </div>
+      <div class="field" style="flex:1 1 110px">
+        <label for="q-from">From</label>
+        <select id="q-from">
+          <option value="GB" selected>GB</option><option value="MB">MB</option>
+          <option value="TB">TB</option><option value="GiB">GiB</option>
+          <option value="MiB">MiB</option><option value="Gb">Gb</option>
+        </select>
+      </div>
+      <div class="field" style="flex:1 1 110px">
+        <label for="q-to">To</label>
+        <select id="q-to">
+          <option value="MB" selected>MB</option><option value="GB">GB</option>
+          <option value="TB">TB</option><option value="GiB">GiB</option>
+          <option value="MiB">MiB</option><option value="Gb">Gb</option>
+        </select>
+      </div>
+    </div>
+    <div class="result" id="q-result" aria-live="polite">1 GB = <span>1,000 MB</span></div>
+  </div>
+</div>
+
+<main class="wrap">
+  <section aria-labelledby="tools-h">
+    <h2 id="tools-h">The tools</h2>
+    <p class="lede">Four small calculators that answer the questions creators actually ask before an upload, a shoot, or a new memory card.</p>
+    <div class="tools">
+      <a class="tool-card" href="/gb-to-mb-converter/">
+        <span class="icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h13M13 3l4 4-4 4M20 17H7M11 13l-4 4 4 4"/></svg></span>
+        <h3>GB to MB converter</h3>
+        <p>Convert between GB, MB, TB, GiB and gigabits — and see why your 128 GB card shows 119 GiB.</p>
+      </a>
+      <a class="tool-card" href="/upload-download-time-calculator/">
+        <span class="icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></span>
+        <h3>Upload &amp; download time</h3>
+        <p>How long will that 4 GB video take on your connection? Get the time and the finish clock.</p>
+      </a>
+      <a class="tool-card" href="/video-storage-calculator/">
+        <span class="icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg></span>
+        <h3>Video storage calculator</h3>
+        <p>File size from bitrate and duration, GB per hour, and how many clips fit on your card.</p>
+      </a>
+      <a class="tool-card" href="/data-quota-calculator/">
+        <span class="icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></span>
+        <h3>Data quota calculator</h3>
+        <p>How many hours of music, calls or 4K streaming does your data plan really buy?</p>
+      </a>
+    </div>
+  </section>
+
+  <section class="prose" aria-labelledby="gb-h">
+    <h2 id="gb-h">GB or GiB — why the numbers never match</h2>
+    <p>Storage makers count in <strong>decimal</strong>: 1 GB = 1,000 MB = 1,000,000,000 bytes. Most operating systems count in <strong>binary</strong>: 1 GiB = 1,024 MiB = 1,073,741,824 bytes, but still label it “GB”. That is why a brand-new 128 GB card appears as about 119 “GB” on your computer — nothing is missing, the ruler changed.</p>
+    <p>And watch the lowercase <strong>b</strong>: internet speeds are sold in <strong>megabits</strong> (Mbps), file sizes are measured in <strong>megabytes</strong> (MB). One byte is eight bits, so a 100 Mbps connection moves at most 12.5 MB per second. Every calculator here keeps the two apart so the answer is the one you will actually see.</p>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="cols">
+      <div><strong>gigabyte.loc.cc</strong><br>Free data &amp; storage tools for creators.</div>
+      <nav aria-label="Footer">
+        <a href="/gb-to-mb-converter/">Converter</a>
+        <a href="/upload-download-time-calculator/">Transfer time</a>
+        <a href="/video-storage-calculator/">Video storage</a>
+        <a href="/data-quota-calculator/">Data quota</a>
+      </nav>
+    </div>
+    <p class="disclaimer">Estimates only — real speeds and file sizes vary with codec, network and device. “Gigabyte” here is the unit of data; this site is not affiliated with any hardware manufacturer. All calculations run locally in your browser; nothing you type is sent anywhere.</p>
+  </div>
+</footer>
+<script src="/assets/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Video Storage Calculator — File Size from Bitrate & Duration</title>
+<meta name="description" content="Calculate video file size from bitrate and duration, GB per hour of footage, and how many clips fit on a 64, 128, 256 or 512 GB card.">
+<link rel="canonical" href="https://gigabyte.loc.cc/video-storage-calculator/">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="Video Storage Calculator">
+<meta property="og:description" content="Bitrate + duration = file size, GB per hour, and clips per card.">
+<meta property="og:type" content="website">
+<meta property="og:url" href="https://gigabyte.loc.cc/video-storage-calculator/">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="logo" href="/"><span class="mark">GB</span><span>gigabyte<small>tools for creators</small></span></a>
+    <nav class="main" aria-label="Tools">
+      <a href="/gb-to-mb-converter/">Converter</a>
+      <a href="/upload-download-time-calculator/">Transfer time</a>
+      <a href="/video-storage-calculator/" aria-current="page">Video storage</a>
+      <a href="/data-quota-calculator/">Data quota</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="page-head">
+    <p class="crumbs"><a href="/">Home</a> / Video storage</p>
+    <h1>Video storage calculator</h1>
+    <p>Pick a typical export or recording bitrate, set the duration, and see the file size — plus how many clips like it fit on your card.</p>
+  </div>
+
+  <div class="calc">
+    <div class="grid">
+      <div class="field">
+        <label for="v-preset">Preset</label>
+        <select id="v-preset">
+          <option value="5">720p export · 5 Mbps</option>
+          <option value="10" selected>1080p export · 10 Mbps</option>
+          <option value="16">1080p60 export · 16 Mbps</option>
+          <option value="25">1440p export · 25 Mbps</option>
+          <option value="45">4K export · 45 Mbps</option>
+          <option value="100">4K camera recording · 100 Mbps</option>
+          <option value="200">4K high-bitrate recording · 200 Mbps</option>
+          <option value="custom">Custom bitrate</option>
+        </select>
+        <p class="hint">Typical values — your codec and settings decide the real bitrate.</p>
+      </div>
+      <div class="field">
+        <label for="v-bitrate">Video bitrate (Mbps)</label>
+        <input id="v-bitrate" type="number" inputmode="decimal" min="0" step="any" value="10">
+      </div>
+      <div class="field">
+        <label for="v-audio">Audio bitrate (kbps)</label>
+        <input id="v-audio" type="number" inputmode="decimal" min="0" step="any" value="192">
+      </div>
+      <div class="field">
+        <label for="v-minutes">Duration — minutes</label>
+        <input id="v-minutes" type="number" inputmode="numeric" min="0" step="1" value="10">
+      </div>
+      <div class="field">
+        <label for="v-seconds">Duration — seconds</label>
+        <input id="v-seconds" type="number" inputmode="numeric" min="0" max="59" step="1" value="0">
+      </div>
+    </div>
+    <div class="result-box" aria-live="polite">
+      <div class="big" id="v-big"><span>—</span></div>
+      <div class="result-grid">
+        <div class="cell"><div class="k">Per hour of footage</div><div class="v" id="v-perhour">—</div></div>
+        <div class="cell"><div class="k">As your computer shows it</div><div class="v" id="v-gib">—</div></div>
+      </div>
+    </div>
+    <h3 style="margin:28px 0 4px">Clips of this size per card</h3>
+    <table>
+      <thead><tr><th>Card / drive</th><th class="num">Clips that fit</th></tr></thead>
+      <tbody>
+        <tr><td>64 GB</td><td class="num" id="v-card-64">—</td></tr>
+        <tr><td>128 GB</td><td class="num" id="v-card-128">—</td></tr>
+        <tr><td>256 GB</td><td class="num" id="v-card-256">—</td></tr>
+        <tr><td>512 GB</td><td class="num" id="v-card-512">—</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <section class="prose">
+    <h2>How it works</h2>
+    <p class="formula">file size = (video Mbps + audio Mbps) × seconds ÷ 8</p>
+    <p>Ten minutes at 10 Mbps is 10 × 600 ÷ 8 = 750 MB of video, about 764 MB with 192 kbps audio. Resolution alone does not decide file size — <strong>bitrate does</strong>. A 4K clip exported at 45 Mbps is roughly 20 GB per hour; the same hour recorded in-camera at 100 Mbps is about 45 GB, which is why one shoot can fill a card that holds weeks of finished exports.</p>
+  </section>
+
+  <section>
+    <h2>Common questions</h2>
+    <details>
+      <summary>How much storage does 1 hour of 4K video need?</summary>
+      <p>At a 45 Mbps export bitrate, about 20 GB. In-camera 4K recording at 100 Mbps needs about 45 GB per hour; high-bitrate modes at 200 Mbps need about 90 GB.</p>
+    </details>
+    <details>
+      <summary>How big is a 60-second Short or Reel?</summary>
+      <p>Exported at 10 Mbps, roughly 75 MB. At 16 Mbps for smoother 60 fps motion, about 120 MB.</p>
+    </details>
+    <details>
+      <summary>Why is my actual file smaller than the estimate?</summary>
+      <p>Variable bitrate encoding spends fewer bits on still scenes, so real files often land below the target bitrate. Treat this as a planning ceiling, not an exact prediction.</p>
+    </details>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="cols">
+      <div><strong>gigabyte.loc.cc</strong><br>Free data &amp; storage tools for creators.</div>
+      <nav aria-label="Footer">
+        <a href="/gb-to-mb-converter/">Converter</a>
+        <a href="/upload-download-time-calculator/">Transfer time</a>
+        <a href="/video-storage-calculator/">Video storage</a>
+        <a href="/data-quota-calculator/">Data quota</a>
+      </nav>
+    </div>
+    <p class="disclaimer">Estimates only — actual file sizes vary with codec and content. All calculations run locally in your browser.</p>
+  </div>
+</footer>
+<script src="/assets/app.js" defer></script>
+</body>
+</html>

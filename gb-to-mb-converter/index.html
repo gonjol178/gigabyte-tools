@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GB to MB Converter — Gigabytes, Gibibytes & Gigabits</title>
+<meta name="description" content="Convert GB to MB, TB, GiB, MiB and gigabits instantly. See every unit at once and why a 128 GB card shows as 119 GiB.">
+<link rel="canonical" href="https://gigabyte.loc.cc/gb-to-mb-converter/">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="GB to MB Converter">
+<meta property="og:description" content="Convert gigabytes to megabytes, gibibytes and gigabits — every unit at once.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gigabyte.loc.cc/gb-to-mb-converter/">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="logo" href="/"><span class="mark">GB</span><span>gigabyte<small>tools for creators</small></span></a>
+    <nav class="main" aria-label="Tools">
+      <a href="/gb-to-mb-converter/" aria-current="page">Converter</a>
+      <a href="/upload-download-time-calculator/">Transfer time</a>
+      <a href="/video-storage-calculator/">Video storage</a>
+      <a href="/data-quota-calculator/">Data quota</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="page-head">
+    <p class="crumbs"><a href="/">Home</a> / Converter</p>
+    <h1>GB to MB converter</h1>
+    <p>Type an amount, pick a unit, and see it in every unit at once — decimal (GB, MB), binary (GiB, MiB) and bits (Gb, Mb).</p>
+  </div>
+
+  <div class="calc">
+    <div class="grid">
+      <div class="field">
+        <label for="c-value">Amount</label>
+        <input id="c-value" type="number" inputmode="decimal" min="0" step="any" value="128">
+      </div>
+      <div class="field">
+        <label for="c-from">Unit</label>
+        <select id="c-from">
+          <option value="GB" selected>gigabytes (GB)</option>
+          <option value="MB">megabytes (MB)</option>
+          <option value="TB">terabytes (TB)</option>
+          <option value="KB">kilobytes (KB)</option>
+          <option value="GiB">gibibytes (GiB)</option>
+          <option value="MiB">mebibytes (MiB)</option>
+          <option value="TiB">tebibytes (TiB)</option>
+          <option value="Gb">gigabits (Gb)</option>
+          <option value="Mb">megabits (Mb)</option>
+          <option value="B">bytes (B)</option>
+        </select>
+      </div>
+    </div>
+    <div class="result-box" aria-live="polite">
+      <div class="big" id="c-big">128 GB = <span>128,000 MB</span></div>
+    </div>
+    <table>
+      <thead><tr><th>Unit</th><th class="num">Value</th></tr></thead>
+      <tbody id="c-table"></tbody>
+    </table>
+  </div>
+
+  <section class="prose">
+    <h2>How the conversion works</h2>
+    <p>Decimal units step by 1,000: 1 GB = 1,000 MB, 1 TB = 1,000 GB. Binary units step by 1,024: 1 GiB = 1,024 MiB. Bits step into bytes by 8: 1 GB = 8 Gb.</p>
+    <p class="formula">128 GB = 128 × 1,000,000,000 bytes = 119.2 GiB</p>
+    <p>That last line is the one that confuses everyone: a 128 GB memory card holds 128 billion bytes, which your computer reports as about <strong>119 GiB</strong> while still calling it “GB”. The card is honest; the label is loose.</p>
+  </section>
+
+  <section>
+    <h2>Common questions</h2>
+    <details>
+      <summary>How many MB are in 1 GB?</summary>
+      <p>1,000 MB in decimal units, which storage makers and phone plans use. In binary units, 1 GiB = 1,024 MiB.</p>
+    </details>
+    <details>
+      <summary>What is the difference between GB and Gb?</summary>
+      <p>GB is gigabytes (storage and file size); Gb is gigabits (network speed). 1 GB = 8 Gb, so a 1 Gbps connection downloads at most 125 MB per second.</p>
+    </details>
+    <details>
+      <summary>Why does my 1 TB drive show 931 GB?</summary>
+      <p>1 TB is 1,000,000,000,000 bytes. Divided by the binary gibibyte (1,073,741,824 bytes) that is 931.3 GiB — exactly what your computer shows.</p>
+    </details>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="cols">
+      <div><strong>gigabyte.loc.cc</strong><br>Free data &amp; storage tools for creators.</div>
+      <nav aria-label="Footer">
+        <a href="/gb-to-mb-converter/">Converter</a>
+        <a href="/upload-download-time-calculator/">Transfer time</a>
+        <a href="/video-storage-calculator/">Video storage</a>
+        <a href="/data-quota-calculator/">Data quota</a>
+      </nav>
+    </div>
+    <p class="disclaimer">“Gigabyte” here is the unit of data; this site is not affiliated with any hardware manufacturer. All calculations run locally in your browser.</p>
+  </div>
+</footer>
+<script src="/assets/app.js" defer></script>
+</body>
+</html>

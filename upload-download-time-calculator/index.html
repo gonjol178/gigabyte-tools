@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Upload & Download Time Calculator — How Long Will It Take?</title>
+<meta name="description" content="Calculate how long an upload or download takes from file size and connection speed in Mbps, with protocol overhead and a finish time.">
+<link rel="canonical" href="https://gigabyte.loc.cc/upload-download-time-calculator/">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="Upload & Download Time Calculator">
+<meta property="og:description" content="File size + Mbps = transfer time and finish clock.">
+<meta property="og:type" content="website">
+<meta property="og:url" href="https://gigabyte.loc.cc/upload-download-time-calculator/">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="logo" href="/"><span class="mark">GB</span><span>gigabyte<small>tools for creators</small></span></a>
+    <nav class="main" aria-label="Tools">
+      <a href="/gb-to-mb-converter/">Converter</a>
+      <a href="/upload-download-time-calculator/" aria-current="page">Transfer time</a>
+      <a href="/video-storage-calculator/">Video storage</a>
+      <a href="/data-quota-calculator/">Data quota</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="page-head">
+    <p class="crumbs"><a href="/">Home</a> / Transfer time</p>
+    <h1>Upload &amp; download time calculator</h1>
+    <p>Enter the file size and your connection speed. Remember: speeds are sold in <strong>megabits</strong> (Mbps), files are measured in <strong>megabytes</strong> (MB) — this calculator handles the ×8 for you.</p>
+  </div>
+
+  <div class="calc">
+    <div class="grid">
+      <div class="field">
+        <label for="t-size">File size</label>
+        <input id="t-size" type="number" inputmode="decimal" min="0" step="any" value="4">
+      </div>
+      <div class="field">
+        <label for="t-unit">Size unit</label>
+        <select id="t-unit">
+          <option value="GB" selected>gigabytes (GB)</option>
+          <option value="MB">megabytes (MB)</option>
+          <option value="TB">terabytes (TB)</option>
+          <option value="GiB">gibibytes (GiB)</option>
+          <option value="MiB">mebibytes (MiB)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="t-speed">Connection speed (Mbps)</label>
+        <input id="t-speed" type="number" inputmode="decimal" min="0" step="any" value="50">
+        <p class="hint">Use your upload speed for uploads — it is usually much lower than download.</p>
+      </div>
+      <div class="field">
+        <label for="t-overhead">Overhead (%)</label>
+        <input id="t-overhead" type="number" inputmode="decimal" min="0" max="90" step="any" value="5">
+        <p class="hint">Protocol and Wi-Fi loss. 5% is a fair default; use 0 for the theoretical best.</p>
+      </div>
+    </div>
+    <div class="result-box" aria-live="polite">
+      <div class="big" id="t-big"><span>—</span></div>
+      <div class="sub" id="t-sub"></div>
+    </div>
+    <h3 style="margin:28px 0 4px">Same file at other speeds</h3>
+    <table>
+      <thead><tr><th>Speed</th><th class="num">Time</th></tr></thead>
+      <tbody id="t-table"></tbody>
+    </table>
+  </div>
+
+  <section class="prose">
+    <h2>How it works</h2>
+    <p class="formula">time = file size in bits ÷ (speed × (1 − overhead))</p>
+    <p>A 4 GB video is 32 gigabits. On a 50 Mbps upload with 5% overhead, that is 32,000 ÷ 47.5 ≈ 674 seconds — about <strong>11 minutes</strong>. If your upload speed is only 10 Mbps, the same video takes nearly an hour, which is why creators check upload speed, not the headline download number.</p>
+  </section>
+
+  <section>
+    <h2>Common questions</h2>
+    <details>
+      <summary>Why is my download slower than my plan speed?</summary>
+      <p>Plans are in megabits, browsers show megabytes — divide by 8 first. After that, Wi-Fi distance, server limits and peak-hour congestion eat the rest; the overhead field models that loss.</p>
+    </details>
+    <details>
+      <summary>How long does a 1 GB file take at 100 Mbps?</summary>
+      <p>About 80 seconds at full speed (8,000 megabits ÷ 100 Mbps), or roughly 84 seconds with 5% overhead.</p>
+    </details>
+    <details>
+      <summary>Upload or download speed — which do I enter?</summary>
+      <p>Whichever direction the file moves. Sending a video to YouTube uses upload speed; fetching a file uses download speed.</p>
+    </details>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="cols">
+      <div><strong>gigabyte.loc.cc</strong><br>Free data &amp; storage tools for creators.</div>
+      <nav aria-label="Footer">
+        <a href="/gb-to-mb-converter/">Converter</a>
+        <a href="/upload-download-time-calculator/">Transfer time</a>
+        <a href="/video-storage-calculator/">Video storage</a>
+        <a href="/data-quota-calculator/">Data quota</a>
+      </nav>
+    </div>
+    <p class="disclaimer">Estimates only — real transfers vary with network conditions. All calculations run locally in your browser.</p>
+  </div>
+</footer>
+<script src="/assets/app.js" defer></script>
+</body>
+</html>
